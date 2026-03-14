@@ -1,0 +1,151 @@
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm Green + Saffron/Orange palette */
+    --background: 97 0.02 100;
+    --foreground: 25 0.05 15;
+
+    --card: 100 0 0;
+    --card-foreground: 25 0.05 15;
+
+    --popover: 100 0 0;
+    --popover-foreground: 25 0.05 15;
+
+    /* Primary: Deep Forest Green */
+    --primary: 0.42 0.14 145;
+    --primary-foreground: 97 0.02 100;
+
+    /* Secondary: Warm Saffron */
+    --secondary: 0.78 0.15 65;
+    --secondary-foreground: 25 0.05 15;
+
+    --muted: 95 0.02 100;
+    --muted-foreground: 55 0.04 60;
+
+    /* Accent: Bright Saffron Orange */
+    --accent: 0.72 0.18 55;
+    --accent-foreground: 100 0 0;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 97 0.02 100;
+
+    --border: 92 0.02 85;
+    --input: 92 0.02 85;
+    --ring: 0.42 0.14 145;
+
+    --radius: 0.75rem;
+
+    --chart-1: 0.42 0.14 145;
+    --chart-2: 0.72 0.18 55;
+    --chart-3: 0.62 0.16 200;
+    --chart-4: 0.65 0.18 30;
+    --chart-5: 0.55 0.12 280;
+
+    --sidebar: 97 0.02 100;
+    --sidebar-foreground: 25 0.05 15;
+    --sidebar-primary: 0.42 0.14 145;
+    --sidebar-primary-foreground: 97 0.02 100;
+    --sidebar-accent: 95 0.02 100;
+    --sidebar-accent-foreground: 25 0.05 15;
+    --sidebar-border: 92 0.02 85;
+    --sidebar-ring: 0.42 0.14 145;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Figtree", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Mobile app container */
+.app-container {
+  max-width: 430px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  position: relative;
+  overflow-x: hidden;
+  background: oklch(var(--background));
+}
+
+/* Gradient backgrounds */
+.hero-gradient {
+  background: linear-gradient(
+    160deg,
+    oklch(0.28 0.14 145) 0%,
+    oklch(0.38 0.12 145) 40%,
+    oklch(0.58 0.16 55) 100%
+  );
+}
+
+.category-tab-active {
+  background: oklch(var(--primary));
+  color: oklch(var(--primary-foreground));
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbar but keep functionality */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Product card image */
+.product-img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+}
+
+/* FAB */
+.fab {
+  position: fixed;
+  bottom: 24px;
+  right: calc(50% - 215px + 16px);
+  z-index: 50;
+}
+
+@media (max-width: 430px) {
+  .fab {
+    right: 16px;
+  }
+}
+
+/* Bottom nav safe area */
+.bottom-nav {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Nepali mixed text feels natural */
+.nepali-accent {
+  font-family: "Fraunces", serif;
+}
